@@ -71,9 +71,8 @@ These are the places where the brief left room for interpretation, and how this 
 
 I acknowledge the use of software as follows:
 
-| No. | Item | Usage | Level |
-|---|---|---|---|
-| 1 | Claude (Anthropic, claude.ai chat) | Understanding the brief, planning, writing prompts and CLAUDE.md rules for Claude Code, reviewing spec decisions, guiding PythonAnywhere deployment and testing | Level 3 |
-| 2 | Claude Code (Anthropic) | Generating app.py, tests/, smoke_remote.py, README and deployment steps; the student reviewed spec decisions (changed token-expiry behaviour), deployed, and verified with selfcheck.py and smoke_remote.py | Level 3 |
+| No. | Item                    | Usage                                                                                                                                                                                                         | Level   |
+| --- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1   | Claude Code (Anthropic) | Generating app.py, tests/, smoke\_remote.py, README and deployment steps; the student reviewed spec decisions (changed token-expiry behaviour), deployed, and verified with selfcheck.py and smoke\_remote.py | Level 3 |
 
 Levels follow the UM AI policy: Level 1 Minimal, Level 2 Limited, Level 3 Open use, Level 4 Integrated.
