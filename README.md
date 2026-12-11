@@ -52,3 +52,28 @@ These are the places where the brief left room for interpretation, and how this 
 | Paging | `limit` is an integer 1–100 (default 10) and `offset` an integer ≥ 0 (default 0), written as plain digits. Anything else (`0`, `101`, `-1`, `abc`, `1.5`, empty) gets 400. An offset past the end returns empty `items` with the real `total`. Devices are sorted by name and VLANs by id. |
 | Idempotency | `Idempotency-Key` on `POST /devices`, checked **after** the token. Within 10 minutes of the first use, the same key replays the first status and body exactly, whether 201 or 4xx, even if the new body differs, and creates nothing. The replay adds `Idempotent-Replayed: true`. A blank key is ignored. |
 | OpenAPI | `GET /api/v1/openapi.json` returns OpenAPI 3.0.3 with full path keys (`/api/v1/...`) and `servers: [{"url": "/"}]`. |
+
+## AI Declaration
+
+*UM Appendix 2(b): AI Use Declaration Form for Assessments (Students)*
+
+| Field | |
+|---|---|
+| Semester/Session | 2026/2027 Semester 1 |
+| Student's Name | Dao Phang |
+| Matric Number | (provided in the SpectrumExam submission) |
+| Programme Name | Bachelor of Computer Science (Computer System and Network) |
+| Course Code & Name | WIC2005 Programmable Network |
+| Assignment/Assessment Title | Mid-Term – Network Inventory REST API |
+
+- [x] I declare that part of this assignment submission contains contributions from AI software. This use is within the acceptable use set out in the Declaration Form for the Use of AI in T&L Activities [Appendix 2(a)] and in the briefing or assignment guidelines, and is consistent with good academic practice. The content can still be considered my own work. I understand that as long as my use falls under "acceptable use" as defined in the assessment guidelines, this declaration has no direct impact on the grade awarded.
+- [ ] I declare that no AI software was used in completing this assignment.
+
+I acknowledge the use of software as follows:
+
+| No. | Item | Usage | Level |
+|---|---|---|---|
+| 1 | Claude (Anthropic, claude.ai chat) | Understanding the brief, planning, writing prompts and CLAUDE.md rules for Claude Code, reviewing spec decisions, guiding PythonAnywhere deployment and testing | Level 3 |
+| 2 | Claude Code (Anthropic) | Generating app.py, tests/, smoke_remote.py, README and deployment steps; the student reviewed spec decisions (changed token-expiry behaviour), deployed, and verified with selfcheck.py and smoke_remote.py | Level 3 |
+
+Levels follow the UM AI policy: Level 1 Minimal, Level 2 Limited, Level 3 Open use, Level 4 Integrated.
