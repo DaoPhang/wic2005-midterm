@@ -5,6 +5,12 @@ included in this repository). Every per-student value (student id, site, VLAN ra
 VLANs, login) is derived at runtime from the `MATRIC` environment variable via `variant.py`. None of
 them is stored in this repository.
 
+## Links
+
+- **Live API (base URL):** https://daophang.pythonanywhere.com. Endpoints are under `/api/v1`, e.g.
+  [/api/v1/health](https://daophang.pythonanywhere.com/api/v1/health)
+- **Source code:** https://github.com/DaoPhang/wic2005-midterm
+
 ## Endpoints
 
 All paths are under `/api/v1`. Request and response bodies are JSON. Every response carries an
