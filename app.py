@@ -133,11 +133,13 @@ def require_token(view):
         now = clock()
         with STATE.lock:
             issued = STATE.tokens.get(token)
-            if issued is None:
-                return error(401, "unknown token")
-            if now - issued > STATE.token_ttl:
-                del STATE.tokens[token]  # expired for good: a later TTL increase can't revive it
-                return error(401, "token expired")
+            ttl = STATE.token_ttl
+        if issued is None:
+            return error(401, "unknown token")
+        # Worked out fresh on every request against the CURRENT ttl (literal brief reading),
+        # so a later TTL increase or reset makes an older token valid again.
+        if now - issued > ttl:
+            return error(401, "token expired")
         return view(*args, **kwargs)
     return wrapper
 

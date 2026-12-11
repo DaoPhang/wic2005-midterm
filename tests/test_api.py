@@ -658,14 +658,24 @@ def test_new_tokens_follow_new_ttl(client, login, clock):
     assert_error(client.post(f"{API}/vlans", headers=h, json={}), 401)
 
 
-def test_expired_token_never_revives(client, login, clock):
+def test_expiry_is_recomputed_so_ttl_increase_revives_old_token(client, login, clock):
     old = {"Authorization": f"Bearer {login()}"}
     clock.advance(10)
     fresh = {"Authorization": f"Bearer {login()}"}
     client.post(f"{API}/lab/token-ttl", headers=fresh, json={"seconds": 5})
-    assert_error(client.post(f"{API}/lab/reset", headers=old), 401)
-    client.post(f"{API}/lab/token-ttl", headers=fresh, json={"seconds": 3600})
-    assert_error(client.post(f"{API}/lab/reset", headers=old), 401)
+    assert_error(client.post(f"{API}/vlans", headers=old, json={}), 401)  # 10 s old > 5
+    client.post(f"{API}/lab/token-ttl", headers=fresh, json={"seconds": 20})
+    assert client.post(f"{API}/vlans", headers=old, json={}).status_code == 422  # 10 s old <= 20: valid again
+
+
+def test_reset_revives_token_expired_under_short_ttl(client, login, clock):
+    old = {"Authorization": f"Bearer {login()}"}
+    clock.advance(10)
+    fresh = {"Authorization": f"Bearer {login()}"}
+    client.post(f"{API}/lab/token-ttl", headers=fresh, json={"seconds": 5})
+    assert_error(client.post(f"{API}/vlans", headers=old, json={}), 401)
+    assert client.post(f"{API}/lab/reset", headers=fresh).status_code == 200  # TTL back to 3600
+    assert client.post(f"{API}/vlans", headers=old, json={}).status_code == 422
 
 
 @pytest.mark.parametrize("body", [

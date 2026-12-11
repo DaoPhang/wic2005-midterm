@@ -39,7 +39,7 @@ Decided by the user (don't re-ask):
 - The app refuses to start if MATRIC is unset or has fewer than 4 digits, and doesn't echo the value.
 - Tests use a fake clock (`app.clock`) and a test-only `RATE_LIMIT_PER_SECOND` config setting. Production uses 10.
 - `openapi.json` is OpenAPI **3.0**, with full path keys (`/api/v1/devices`) and `servers: [{"url": "/"}]`.
-- A token is deleted the first time it's rejected as expired, so a later TTL increase can't revive it.
+- Token expiry is worked out fresh on every request as `(now - issued_at) > current_ttl`, and tokens are never deleted. A later TTL increase or a reset makes an older token valid again. This reverses an earlier "delete on expiry" decision.
 
 Further decisions are recorded in README.md under "Spec decisions".
 
