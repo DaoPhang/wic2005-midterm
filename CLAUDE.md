@@ -52,7 +52,7 @@ Further decisions are recorded in README.md under "Spec decisions".
 ## Hard rules
 
 - The matric number is read only from env var `MATRIC` (uppercased). Never hardcode, print, log, or return it from any endpoint, error message or OpenAPI doc, and never write it in a tracked file. Never ask the user to paste it into chat. `/proof` returns only the hash.
-- The repo is on GitHub (possibly public). Before any commit, check that no tracked file contains the matric or credentials (see Commands). `.env`, the WSGI file, `venv/`, `__pycache__/` and `submission.zip` must be in `.gitignore`. Commit when it makes sense, but **push only when the user says so**.
+- The repo is on GitHub and **public** (the user's choice). PythonAnywhere clones it over HTTPS with no token. Before any commit, check that no tracked file contains the matric or credentials (see Commands). `.env`, the WSGI file, `venv/`, `__pycache__/` and `submission.zip` must be in `.gitignore`. Commit when it makes sense, but **push only when the user says so**.
 - Get every per-student value (student id, site, VLAN range, seed devices/VLANs, username/password) by importing `variant.py`. Never copy them by hand or write them into README or tests. Tests compute expected values from `variant()`.
 - In-memory state sits behind a `threading.Lock`. Run exactly one worker process.
 - Every response, errors included (404, 405, 429, 500), carries the `X-Student-Id` header. Every 4xx/5xx body is JSON `{"error": "..."}`; Flask's HTML error pages must never appear. A 204 has no body. In practice: an `after_request` hook sets the header, and `errorhandler(HTTPException)` plus `errorhandler(Exception)` return JSON.
