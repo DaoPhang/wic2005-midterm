@@ -1,11 +1,20 @@
+# --- Secrets: the matric is set only on the host, never in the repo ---
 .env
 *_wsgi.py
 wsgi.py
+
+# --- Python virtual environments ---
 venv/
 .venv/
+
+# --- Python bytecode and test caches ---
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# --- Submission build (uploaded to SpectrumExam, not GitHub) ---
 submission.zip
+
+# --- Course documents kept local only ---
 AI Declaration.docx
 BRIEF.md
