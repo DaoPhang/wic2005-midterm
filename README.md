@@ -1,8 +1,34 @@
 # WIC2005 midterm: network inventory API
 
-A Flask REST API under `/api/v1`, built to the spec in [BRIEF.md](BRIEF.md). Every per-student value
-(student id, site, VLAN range, seed devices and VLANs, login) is derived at runtime from the `MATRIC`
-environment variable via `variant.py`. None of them is stored in this repository.
+A Flask REST API under `/api/v1`, built to the WIC2005 mid-term assignment brief (the brief is not
+included in this repository). Every per-student value (student id, site, VLAN range, seed devices and
+VLANs, login) is derived at runtime from the `MATRIC` environment variable via `variant.py`. None of
+them is stored in this repository.
+
+## Endpoints
+
+All paths are under `/api/v1`. Request and response bodies are JSON. Every response carries an
+`X-Student-Id` header, and every error is `{"error": "..."}`.
+
+| Method | Path | Token | Success |
+|---|---|---|---|
+| GET | `/health` | – | 200 `{"status": "ok"}` |
+| GET | `/whoami` | – | 200 student id, course, site |
+| GET | `/proof?nonce=<text>` | – | 200 nonce and SHA-256 of `<MATRIC>:<nonce>` |
+| POST | `/auth/login` | – | 200 `{"token", "token_type": "Bearer"}` |
+| GET | `/devices?limit=&offset=` | – | 200 page of devices `{items, total, limit, offset}` |
+| GET | `/devices/{name}` | – | 200 device |
+| POST | `/devices` | yes | 201 device (optional `Idempotency-Key` header) |
+| PATCH | `/devices/{name}` | yes | 200 updated device (`ip`, `role`, `model`) |
+| DELETE | `/devices/{name}` | yes | 204, no body |
+| GET | `/vlans?limit=&offset=` | – | 200 page of VLANs |
+| POST | `/vlans` | yes | 201 VLAN (id must be in the student's VLAN range) |
+| POST | `/lab/reset` | yes | 200, data back to the five seed devices and two seed VLANs |
+| POST | `/lab/token-ttl` | yes | 200, sets token lifetime `{"seconds": N}` |
+| GET | `/openapi.json` | – | 200 OpenAPI 3.0 document |
+
+"Token" means the request needs `Authorization: Bearer <token>`. More than 10 requests in any one
+second get 429 with a `Retry-After` header.
 
 ## Run locally (Windows PowerShell)
 
@@ -27,8 +53,14 @@ sys.path.insert(0, "/home/<username>/<repo-folder>")
 from app import app as application
 ```
 
-To update, `git pull` and reload the web app. Then check from your laptop with
-`python selfcheck.py <matric> <url>`.
+To update, `git pull` and reload the web app. Then check from your laptop:
+
+```powershell
+python selfcheck.py <matric> <url>   # reachability and identity
+python smoke_remote.py <url>         # everything else; credentials from MATRIC or --username/--password
+```
+
+`smoke_remote.py` changes live data, then sets the token TTL back to 3600 s and calls `lab/reset`.
 
 ## Spec decisions
 

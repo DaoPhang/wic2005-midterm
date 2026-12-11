@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-WIC2005 midterm: a Flask REST API under `/api/v1`, graded automatically over the public internet. **BRIEF.md is the source of truth for the spec. Re-read it before you change behaviour.** Don't invent endpoints it doesn't list.
+WIC2005 midterm: a Flask REST API under `/api/v1`, graded automatically over the public internet. **BRIEF.md is the source of truth for the spec. Re-read it before you change behaviour.** It's kept **local only**: untracked and in `.gitignore`, so never `git add` it. It's still visible in commits pushed before `1f7e4fe`. Don't invent endpoints it doesn't list.
 
 Hosted on PythonAnywhere (free tier, account already exists) with one worker, deployed by `git clone`/`git pull` from the user's GitHub repo and then reloading the web app. MATRIC is set on the host (WSGI file or `.env`), never in the repo. The host must stay reachable until 14 December.
 
@@ -60,7 +60,7 @@ Further decisions are recorded in README.md under "Spec decisions".
 
 ## Layout
 
-`app.py` (the whole API), `variant.py`, `selfcheck.py`, `requirements.txt`, `tests/test_api.py`, `smoke_remote.py` (end-to-end check of the deployed URL beyond what selfcheck covers), `README.md`, `BRIEF.md`.
+`app.py` (the whole API), `variant.py`, `selfcheck.py`, `requirements.txt`, `tests/test_api.py`, `smoke_remote.py` (end-to-end check of the deployed URL beyond what selfcheck covers), `README.md` (also the public description of the API, since the brief isn't in the repo; keep its Endpoints table in sync), `BRIEF.md` (local only).
 
 ## Commands (Windows / PowerShell)
 
