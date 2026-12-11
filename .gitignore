@@ -1,0 +1,9 @@
+.env
+*_wsgi.py
+wsgi.py
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+submission.zip
