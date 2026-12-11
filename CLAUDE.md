@@ -70,8 +70,10 @@ $env:MATRIC="..."; python app.py          # the user runs this; Claude never fil
 pytest -q                                 # tests set a dummy MATRIC and reset rate-limiter/state between tests
 pytest -q tests/test_api.py -k <name>     # single test
 python selfcheck.py <matric> <url>        # the user runs this (needs the real matric)
-python smoke_remote.py <url>
+python smoke_remote.py <url>                # creds from MATRIC env via variant.py, or --username/--password
 ```
+
+`smoke_remote.py` changes live data. It paces itself to 5 requests per second except for the deliberate 12-request burst, and always ends with token-ttl 3600 plus lab/reset. Gotcha: setting the TTL below a token's current age expires that token immediately, so use a freshly issued token for TTL tests.
 
 Secret check before committing. It lists file names only, so nothing secret gets printed. It needs `MATRIC` set in the shell; if it isn't, ask the user to run the check with `!`:
 
